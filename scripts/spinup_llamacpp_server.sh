@@ -39,6 +39,7 @@ if [[ $MODEL_CHOICE -eq 1 ]]; then
 		--spec-type draft-mtp \
 		--spec-draft-n-max 6 \
 		--mmproj /home/ernie/.cache/huggingface/hub/models--empero-ai--Qwythos-9B-Claude-Mythos-5-1M-GGUF/snapshots/a7ab0f6ee807c165e8374e4906773ca39f5fdff3/mmproj-Qwythos-9B-Claude-Mythos-5-1M-F16.gguf \
+		-c 70096 \
 		--jinja  --chat-template-file ~/llama-configs/qwythos_chat_template_patched.jinja \
 		--model $MODEL_PATH \
 		--host $HOST_ADRESS \
@@ -53,6 +54,7 @@ elif [[ $MODEL_CHOICE -eq 2 ]]; then
 		--spec-type draft-mtp \
 		--spec-draft-n-max 6 \
 		--mmproj /home/ernie/.cache/huggingface/hub/models--empero-ai--Qwythos-9B-Claude-Mythos-5-1M-GGUF/snapshots/a7ab0f6ee807c165e8374e4906773ca39f5fdff3/mmproj-Qwythos-9B-Claude-Mythos-5-1M-F16.gguf \
+		-c 70096 \
 		--jinja  --chat-template-file ~/llama-configs/qwythos_chat_template_patched.jinja \
 		--model $MODEL_PATH \
 		--host $HOST_ADRESS \
@@ -66,7 +68,7 @@ elif [[ $MODEL_CHOICE -eq 3 ]]; then
 		--model $MODEL_PATH  \
 		--mmproj $HOME/.cache/huggingface/hub/unsloth/Qwen4-35B-A3B-GGUF/mmproj-BF16.gguf \
 		--device CUDA0 \
-		-c 50096 \
+		-c 70096 \
 		-np 1 \
 		-fa on \
 		--fit off \
@@ -89,7 +91,7 @@ elif [[ $MODEL_CHOICE -eq 4 ]]; then
 		--model $MODEL_PATH  \
 		--mmproj $HOME/.cache/huggingface/hub/unsloth/Qwen4-35B-A3B-GGUF/mmproj-BF16.gguf \
 		--device CUDA0 \
-		-c 50096 \
+		-c 70096 \
 		-np 1 \
 		-fa on \
 		--fit off \
@@ -104,7 +106,9 @@ elif [[ $MODEL_CHOICE -eq 4 ]]; then
 		--min-p 0.0 \
 		--host $HOST_ADRESS \
 		--port $PORT \
-		> /dev/null 2>&1 &
+		
+   # > ~/llama-server.log 2>&1 &
+    > /dev/null 2>&1 &
 
 else
 	echo "sth is wrong!"
