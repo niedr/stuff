@@ -1,16 +1,27 @@
 -- Bootstrap lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
-  vim.fn.system({
+local lazy_module = lazypath .. "/lua/lazy/init.lua"
+
+if vim.fn.filereadable(lazy_module) == 0 then
+  if vim.fn.isdirectory(lazypath) == 1 then
+    error("lazy.nvim ist unvollständig. Verschiebe den Ordner und starte Neovim neu:\n" .. lazypath)
+  end
+
+  local output = vim.fn.system({
     "git",
     "clone",
     "--filter=blob:none",
-    "https://github.com/folke/lazy.nvim.git",
     "--branch=stable",
+    "https://github.com/folke/lazy.nvim.git",
     lazypath,
   })
+
+  if vim.v.shell_error ~= 0 then
+    error("Git-Clone von lazy.nvim fehlgeschlagen:\n" .. output)
+  end
 end
 vim.opt.rtp:prepend(lazypath)
+
 
 -- Leader-Taste (vor den Keymaps festlegen)
 vim.g.mapleader = " "
